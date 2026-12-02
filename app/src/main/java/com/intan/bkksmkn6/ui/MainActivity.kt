@@ -17,27 +17,23 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()   // tampil sampai ke belakang status bar (wajib di Android 15+)
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Ambil view dari layout dengan findViewById
         val rootMain = findViewById<View>(R.id.rootMain)
         val appBar = findViewById<AppBarLayout>(R.id.appBar)
         val pager = findViewById<ViewPager2>(R.id.pager)
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
 
-        // Beri jarak di atas header sebesar tinggi status bar (jam, sinyal, baterai),
-        // supaya logo tidak menabrak. Latar header yang putih ikut sampai ke atas.
         ViewCompat.setOnApplyWindowInsetsListener(rootMain) { _, insets ->
             val atas = insets.getInsets(
                 WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()
             ).top
             appBar.updatePadding(top = atas)
-            insets   // dikembalikan apa adanya, jadi navigasi bawah mengatur jaraknya sendiri
+            insets
         }
 
-        // Urutan menu navigasi bawah = urutan halaman
         val menuHalaman = listOf<Int>(R.id.nav_jobs, R.id.nav_news, R.id.nav_companies)
 
         pager.adapter = object : FragmentStateAdapter(this) {
@@ -49,14 +45,14 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        pager.isUserInputEnabled = false          // pindah halaman lewat navigasi bawah saja
-        pager.offscreenPageLimit = menuHalaman.size // semua halaman tetap hidup
+        pager.isUserInputEnabled = false
+        pager.offscreenPageLimit = menuHalaman.size
 
         bottomNav.setOnItemSelectedListener { item ->
             val index = menuHalaman.indexOf(item.itemId)
             if (index < 0) return@setOnItemSelectedListener false
             pager.setCurrentItem(index, false)
-            appBar.setExpanded(true, true)          // header logo muncul lagi
+            appBar.setExpanded(true, true)
             true
         }
     }

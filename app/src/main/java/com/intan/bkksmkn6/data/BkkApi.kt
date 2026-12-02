@@ -1,6 +1,11 @@
 package com.intan.bkksmkn6.data
 
 import com.intan.bkksmkn6.BuildConfig
+import com.intan.bkksmkn6.data.Berita
+import com.intan.bkksmkn6.data.DetailResponse
+import com.intan.bkksmkn6.data.ListResponse
+import com.intan.bkksmkn6.data.Lowongan
+import com.intan.bkksmkn6.data.Perusahaan
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
@@ -14,7 +19,8 @@ interface BkkApi {
     suspend fun jobs(
         @Query("page") page: Int = 1,
         @Query("per_page") perPage: Int = 10,
-        @Query("q") type: String? = null
+        @Query("q") q: String? = null,
+        @Query("type") type: String? = null
     ): ListResponse<Lowongan>
 
     @GET("jobs/{id}")
@@ -24,7 +30,7 @@ interface BkkApi {
     suspend fun companies(
         @Query("page") page: Int = 1,
         @Query("per_page") perPage: Int = 10,
-        @Query("q") type: String? = null
+        @Query("q") q: String? = null
     ): ListResponse<Perusahaan>
 
     @GET("companies/{id}")
@@ -34,7 +40,7 @@ interface BkkApi {
     suspend fun news(
         @Query("page") page: Int = 1,
         @Query("per_page") perPage: Int = 10,
-        @Query("q") type: String? = null
+        @Query("q") q: String? = null
     ): ListResponse<Berita>
 
     @GET("news/{id}")

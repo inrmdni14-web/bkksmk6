@@ -2,11 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- (1) izinn internet: ditaruh di atas tag <application> -->
     <uses-permission android:name="android.permission.INTERNET" />
-
-    <!-- Dlm tag ,application>, ubh atribut theme jd: -->
-    <!--     android:theme="@style/Theme.BKK"                       -->
 
     <application
         android:allowBackup="true"
@@ -28,7 +24,6 @@
             </intent-filter>
         </activity>
 
-        <!-- (3) daftarkan halaman detail -->
         <activity
             android:name=".ui.DetailActivity"
             android:exported="false"

@@ -2,9 +2,6 @@ package com.intan.bkksmkn6.data
 
 import com.google.gson.annotations.SerializedName
 
-// Semua field dibuat nullable supaya aplikasi tidak crash kalau server
-// tidak mengirim field tertentu.
-
 data class Meta(
     val page: Int = 1,
     @SerializedName("per_page") val perPage: Int = 10,
@@ -61,7 +58,6 @@ data class Berita(
     @SerializedName("body_html") val bodyHtml: String? = null,
     @SerializedName("body_text") val bodyText: String? = null
 )
-
 data class Perusahaan(
     val id: Int = 0,
     val slug: String? = null,
@@ -72,11 +68,7 @@ data class Perusahaan(
     val city: String? = null,
     @SerializedName(value = "open_jobs_count", alternate = ["jobs_count", "active_jobs_count"])
     val openJobsCount: Int = 0,
-    // hanya ada di detail
     @SerializedName("description_html") val descriptionHtml: String? = null,
     @SerializedName("description_text") val descriptionText: String? = null,
     val jobs: List<Lowongan>? = null
 )
-
-class Models {
-}

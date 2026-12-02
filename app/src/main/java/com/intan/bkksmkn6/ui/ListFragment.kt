@@ -2,6 +2,7 @@ package com.intan.bkksmkn6.ui
 
 import android.content.Context
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
@@ -38,7 +39,6 @@ abstract class ListFragment<T> : Fragment(R.layout.fragment_list) {
     open val tipeFilter: List<String> = emptyList()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        // Ambil semua view dari layout dengan findViewById
         val searchLayout = view.findViewById<TextInputLayout>(R.id.searchLayout)
         val etSearch = view.findViewById<TextInputEditText>(R.id.etSearch)
         val filterScroll = view.findViewById<HorizontalScrollView>(R.id.filterScroll)
@@ -89,7 +89,7 @@ abstract class ListFragment<T> : Fragment(R.layout.fragment_list) {
                 val baru = if (nama == tipeFilter.first()) null else nama
                 if (baru != vm.type) {
                     vm.type = baru
-                    vm.terapkanFilter()   // DIUBAH: dulu vm.refresh(clear = true)
+                    vm.refresh(clear = true)
                 }
             }
         }
@@ -108,7 +108,7 @@ abstract class ListFragment<T> : Fragment(R.layout.fragment_list) {
         })
 
         fun render() {
-            val kosong = vm.tampil.value.isNullOrEmpty()   // DIUBAH: dulu vm.items
+            val kosong = vm.items.value.isNullOrEmpty()
             val memuat = vm.loading.value == true
             val error = vm.error.value
             stateView.isVisible = kosong && !memuat
@@ -118,7 +118,7 @@ abstract class ListFragment<T> : Fragment(R.layout.fragment_list) {
 
         vm.loadInitial()
 
-        vm.tampil.observe(viewLifecycleOwner) {   // DIUBAH: dulu vm.items
+        vm.items.observe(viewLifecycleOwner) {
             adapter.submitList(it)
             render()
         }

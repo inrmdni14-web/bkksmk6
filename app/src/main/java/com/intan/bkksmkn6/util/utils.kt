@@ -7,14 +7,13 @@ import androidx.core.text.HtmlCompat
 import coil.load
 import com.intan.bkksmkn6.R
 import okio.IOException
-import java.io.InterruptedIOException
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import  retrofit2.HttpException
 
-object ApiEror {
+object ApiError {
     fun message(e: Throwable): String = when (e) {
         is HttpException -> when (e.code()) {
             401 -> "Kunci tidak valid  atau sudah di nonaktifkan."

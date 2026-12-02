@@ -20,28 +20,25 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
-import androidx.lifecycle.lifecycleScope
 import androidx.core.widget.NestedScrollView
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.MaterialToolbar
 import com.intan.bkksmkn6.R
 import com.intan.bkksmkn6.data.ApiClient
 import com.intan.bkksmkn6.data.Berita
 import com.intan.bkksmkn6.data.Lowongan
 import com.intan.bkksmkn6.data.Perusahaan
-import com.intan.bkksmkn6.util.ApiEror // DIPERBAIKI: Menggunakan ApiEror (satu 'r') sesuai file util kamu
+import com.intan.bkksmkn6.util.ApiError
 import com.intan.bkksmkn6.util.loadImage
 import com.intan.bkksmkn6.util.setRichText
 import com.intan.bkksmkn6.util.setTextOrHide
 import com.intan.bkksmkn6.util.tanggalIndo
-import com.google.android.material.appbar.MaterialToolbar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-/** Satu layar detail untuk lowongan, berita, dan perusahaan (dibedakan lewat EXTRA_TYPE). */
 class DetailActivity : AppCompatActivity() {
-
-    // View dari layout (diisi di initViews dengan findViewById)
     private lateinit var rootDetail: View
     private lateinit var toolbar: MaterialToolbar
     private lateinit var scroll: NestedScrollView
@@ -59,13 +56,10 @@ class DetailActivity : AppCompatActivity() {
     private lateinit var btnRetry: Button
     private lateinit var applyBar: LinearLayout
     private lateinit var btnApply: Button
-
     private var shareText: String? = null
     private var applyUrl: String? = null
-
     private val type by lazy { intent.getStringExtra(EXTRA_TYPE) ?: TYPE_JOB }
     private val itemId by lazy { intent.getIntExtra(EXTRA_ID, 0) }
-
     private val jobsAdapter = LowonganAdapter { open(this, TYPE_JOB, it.id) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,7 +68,6 @@ class DetailActivity : AppCompatActivity() {
         setContentView(R.layout.activity_detail)
         initViews()
 
-        // Jarak aman untuk status bar (atas) dan bilah navigasi sistem (bawah)
         ViewCompat.setOnApplyWindowInsetsListener(rootDetail) { view, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
@@ -138,8 +131,7 @@ class DetailActivity : AppCompatActivity() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                // DIPERBAIKI: Menggunakan ApiEror agar sesuai dengan objek utilitas
-                tvError.text = ApiEror.message(e)
+                tvError.text = ApiError.message(e)
                 errorView.isVisible = true
             } finally {
                 progress.isVisible = false
